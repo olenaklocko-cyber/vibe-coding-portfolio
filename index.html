@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B0F1A">
+<title>Олена Клочко — Портфоліо тех-ліда · Вайбкодинг: Рівні 1–13</title>
+<style>
+:root{
+  --bg:#0B0F1A; --bg2:#111827; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09);
+  --ink:#F3F5FB; --muted:#9AA3B8; --pink:#FF6B95; --violet:#8B7CF6; --cyan:#5ED3F3;
+  --gold:#FFC53D; --green:#3ECF8E; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{position:relative;padding:84px 0 60px;text-align:center;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.hero::before{width:480px;height:480px;background:radial-gradient(circle,#FF6B95 0%,transparent 65%);top:-190px;left:-140px}
+.hero::after{width:520px;height:520px;background:radial-gradient(circle,#8B7CF6 0%,transparent 65%);top:-160px;right:-160px}
+.kicker{display:inline-flex;gap:8px;align-items:center;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--muted);position:relative}
+.kicker b{color:var(--pink)}
+h1{font-size:clamp(34px,6vw,58px);font-weight:900;letter-spacing:-1.5px;line-height:1.12;margin:26px 0 14px;position:relative}
+h1 .grad{background:linear-gradient(92deg,#FF6B95,#8B7CF6 55%,#5ED3F3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:760px;margin:0 auto;color:var(--muted);font-size:17px;position:relative}
+.stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px;position:relative}
+.stat{padding:12px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line);min-width:130px}
+.stat b{display:block;font-size:22px;font-weight:900;background:linear-gradient(92deg,#FF6B95,#FFC53D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+section{padding:64px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.num{font-size:13px;font-weight:900;color:var(--pink);letter-spacing:2px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.8px}
+h2 .grad{background:linear-gradient(92deg,#FF6B95,#8B7CF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:720px;margin-bottom:30px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:800;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.badge.gold{color:var(--gold);border-color:rgba(255,197,61,.35);background:rgba(255,197,61,.08)}
+.badge.green{color:var(--green);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.08)}
+.badge.pink{color:var(--pink)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+/* L13 showcase */
+.l13{background:linear-gradient(160deg,rgba(255,107,149,.10),rgba(139,124,246,.10) 60%,rgba(94,211,243,.06));border:1px solid rgba(255,107,149,.28);border-radius:28px;padding:34px}
+.l13 h3{font-size:clamp(24px,3.6vw,34px);font-weight:900;letter-spacing:-.6px;margin:14px 0 8px}
+.l13 .desc{color:var(--muted);max-width:700px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0}
+.chip{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13px;font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 6px}
+.shots img{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:1206/2622;object-fit:cover;transition:transform .25s}
+.shots img:hover{transform:scale(1.03)}
+.cap{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:14.5px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.10)}
+.btn.primary{background:linear-gradient(92deg,#FF6B95,#8B7CF6);border:none;color:#fff}
+/* Level cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lvl-card{display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s,border-color .2s}
+.lvl-card:hover{transform:translateY(-4px);border-color:rgba(255,107,149,.4)}
+.lvl-card .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.lvl-card h3{font-size:19px;font-weight:900}
+.lvl-card p{color:var(--muted);font-size:14px;flex:1}
+.chips.mini{margin:0}
+.lvl-tag{font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--violet)}
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.t-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.t-item .tnum{font-size:12px;font-weight:900;color:var(--violet);letter-spacing:1.4px}
+.t-item h4{font-size:15.5px;font-weight:800;margin:6px 0 4px}
+.t-item p{font-size:13px;color:var(--muted)}
+.t-item a{color:var(--cyan);font-size:12.5px;font-weight:700}
+.t-item.star{grid-column:span 3;background:linear-gradient(140deg,rgba(255,197,61,.10),rgba(255,107,149,.08));border:1px solid rgba(255,197,61,.35)}
+.t-item.star h4{font-size:18px}
+.t-item .note{margin-top:10px;font-size:12.5px;color:var(--gold);font-weight:700}
+/* Retrospective */
+.retro{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.retro h3{font-size:17px;font-weight:900;margin-bottom:12px}
+.retro ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.retro li{font-size:14px;color:var(--muted);padding-left:22px;position:relative}
+.retro li::before{content:"→";position:absolute;left:0;color:var(--pink);font-weight:900}
+/* Teleprompter */
+.suf{background:linear-gradient(180deg,rgba(94,211,243,.07),rgba(139,124,246,.05));border:1px solid rgba(94,211,243,.25);border-radius:28px;padding:30px}
+.suf-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.timer{font-variant-numeric:tabular-nums;font-size:26px;font-weight:900;color:var(--cyan)}
+.timer.warn{color:var(--gold)}
+.timer.over{color:var(--pink)}
+.sbar{flex:1;min-width:160px;height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.sbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#5ED3F3,#8B7CF6);border-radius:999px;transition:width .4s}
+.slide{min-height:150px}
+.slide .stag{font-size:12px;font-weight:900;color:var(--cyan);letter-spacing:1.6px;margin-bottom:10px}
+.slide h3{font-size:22px;font-weight:900;margin-bottom:10px}
+.slide p{color:var(--muted);max-width:780px;white-space:pre-line}
+.dots{display:flex;gap:7px;margin:18px 0}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .2s}
+.dots i.on{background:var(--cyan)}
+.suf-nav{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:50px 0 70px;text-align:center;color:var(--muted);font-size:13.5px}
+footer .fl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+footer .fl a{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;font-size:13px}
+footer .fl a:hover{background:rgba(255,255,255,.09)}
+@media(max-width:900px){.grid3,.retro,.timeline{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.t-item.star{grid-column:span 1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">💜 ВАЙБКОДИНГ · <b>РІВНІ 1–13</b> · ФІНАЛ СЕРІЇ</span>
+    <h1>Олена Клочко —<br><span class="grad">Портфоліо тех-ліда</span></h1>
+    <p class="sub">13 рівнів інженерного шляху: від першого сайту до власної нейромережі, застосунку з AI-баченням — і публікації в App Store та Google Play.</p>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>рівнів пройдено</span></div>
+      <div class="stat"><b>8+</b><span>живих деплоїв Vercel</span></div>
+      <div class="stat"><b>50</b><span>Vitest-тестів продукту</span></div>
+      <div class="stat"><b>99.4%</b><span>точність власної CNN</span></div>
+      <div class="stat"><b>2</b><span>магазини застосунків</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Головний проєкт випуску -->
+  <section id="l13">
+    <div class="sec-head"><span class="num">01 · ФІНАЛ СЕРІЇ</span></div>
+    <h2>Головний проєкт випуску — <span class="grad">Рівень 13</span></h2>
+    <div class="l13">
+      <div class="btns" style="margin:0 0 6px">
+        <span class="badge pink">🎓 Рівень 13 · «Мовна Іскра: Photo English»</span>
+        <span class="badge gold">🍏 App Store: Waiting for Review · білд 1.0 (12)</span>
+        <span class="badge green">🤖 Google Play: реліз</span>
+      </div>
+      <h3>Дитяча мовна навчалка з живим AI-баченням</h3>
+      <p class="desc">Навчальний застосунок, де дитина фотографує предмет — і одразу отримує англійське слово з транскрипцією, перекладом і живою озвучкою. Один точний Gemini Vision-канал без демо-підмін, серверна нейроозвучка за ~200 мс, три вікові світи (діти · підлітки · дорослі), офлайн-першість і батьківський гейт із нульовим зберіганням фото.</p>
+      <div class="chips">
+        <span class="chip">🧒 3 вікові світи</span>
+        <span class="chip">👁 Живий Gemini-сканер</span>
+        <span class="chip">🔊 Neural TTS ~200 мс</span>
+        <span class="chip">🧪 50 Vitest-тестів</span>
+        <span class="chip">🏛 5 ADR</span>
+        <span class="chip">📸 Промо iPhone + iPad</span>
+        <span class="chip">🔒 Privacy-by-design (ADR-003)</span>
+      </div>
+      <div class="shots">
+        <div><a href="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/01-promo-scanner.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/01-promo-scanner.png" alt="Сканер предметів" loading="lazy"></a><div class="cap">AI-сканер предметів</div></div>
+        <div><a href="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/02-promo-ages.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/02-promo-ages.png" alt="Вікові світи" loading="lazy"></a><div class="cap">3 вікові світи</div></div>
+        <div><a href="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/04-promo-stories.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/iphone/04-promo-stories.png" alt="Казки" loading="lazy"></a><div class="cap">Казки двома мовами</div></div>
+        <div><a href="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/ipad/01-promo-scanner.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/olenaklocko-cyber/level-13-lingospark/main/screenshots/ipad/01-promo-scanner.png" alt="iPad" loading="lazy"></a><div class="cap">iPad-версія</div></div>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://lingospark-app.vercel.app" target="_blank" rel="noopener">🌐 Жива веб-версія</a>
+        <a class="btn" href="https://lingospark-13.vercel.app" target="_blank" rel="noopener">🏛 Портал PRD та архітектури</a>
+        <a class="btn" href="https://github.com/olenaklocko-cyber/level-13-lingospark" target="_blank" rel="noopener">⭐ GitHub: level-13-lingospark</a>
+        <a class="btn" href="https://github.com/olenaklocko-cyber/level-13-lingospark/blob/main/docs/PRD.md" target="_blank" rel="noopener">📔 PRD</a>
+        <a class="btn" href="https://github.com/olenaklocko-cyber/level-13-lingospark/tree/main/docs/adr" target="_blank" rel="noopener">🏗 5 ADR</a>
+        <a class="btn" href="https://github.com/olenaklocko-cyber/level-13-lingospark/tree/main/mobile/tests" target="_blank" rel="noopener">🧪 50 тестів</a>
+        <a class="btn" href="#" onclick="return false" style="opacity:.65">🍎 App Store — посилання з'явиться після схвалення</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Активні інженерні рівні -->
+  <section id="levels">
+    <div class="sec-head"><span class="num">02 · АКТИВНІ ІНЖЕНЕРНІ РІВНІ</span></div>
+    <h2>Рівні <span class="grad">10 · 11 · 12</span></h2>
+    <p class="lead">Три повноцінні інженерні рівні: живі платформи, публічні репозиторії з тестами й офіційними звітами прогонів.</p>
+    <div class="grid3">
+      <div class="lvl-card">
+        <div class="icon">🧠</div>
+        <span class="lvl-tag">РІВЕНЬ 12 · МАШИННЕ НАВЧАННЯ</span>
+        <h3>AetherMind AI</h3>
+        <p>8 тижнів ML зсередини: градієнтний спуск руками (MSE 3643→47.66), micrograd MLP на MNIST 93.8%, CNN власного навчання 99.4% (159/160), чесні LoRA-Evals 37.1% → 62.9% та міні-GPT казкар — з живим інференсом у браузері.</p>
+        <div class="chips mini">
+          <span class="chip">99.4% CNN</span><span class="chip">LoRA +25.8 в.п.</span><span class="chip">MPS</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://rivien-12.vercel.app" target="_blank" rel="noopener">🌐 Живий сайт</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-12-ml-studio" target="_blank" rel="noopener">⭐ GitHub</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-12-ml-studio/blob/main/docs/ML-EXPERIMENT-SUMMARY.md" target="_blank" rel="noopener">📊 Звіт</a>
+        </div>
+      </div>
+      <div class="lvl-card">
+        <div class="icon">🛡️</div>
+        <span class="lvl-tag">РІВЕНЬ 11 · БЕЗПЕКА</span>
+        <h3>TicketFlow Security Center</h3>
+        <p>8 тижнів практики безпеки: STRIDE-модель, еталонна автентифікація (Argon2id + TOTP — 8/8 прогонів), E2EE-сейф на libsodium, аудит портів 8/8 закриті, SBOM + npm audit 0 вразливостей, 3 CTF writeups і зелений CI Security Gate.</p>
+        <div class="chips mini">
+          <span class="chip">Аудит 98/100</span><span class="chip">E2EE</span><span class="chip">0 CVE</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://rivien-11.vercel.app" target="_blank" rel="noopener">🌐 Живий сайт</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-11-security" target="_blank" rel="noopener">⭐ GitHub</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-11-security/blob/main/docs/SECURITY-TEST-RESULTS.md" target="_blank" rel="noopener">📊 Звіт</a>
+        </div>
+      </div>
+      <div class="lvl-card">
+        <div class="icon">🎟️</div>
+        <span class="lvl-tag">РІВЕНЬ 10 · ІНЖЕНЕРІЯ</span>
+        <h3>TicketFlow</h3>
+        <p>Жива платформа бронювання квитків: event-driven мікросервіси, Redis Streams, PostgreSQL Primary + Read Replica, orchestrated Saga, HPA. Офіційний прогін: 7/7 unit-тестів, 15/15 k8s-маніфестів, деплой 200 OK.</p>
+        <div class="chips mini">
+          <span class="chip">Saga</span><span class="chip">Redis Streams</span><span class="chip">k8s/HPA</span>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://level-10-project.vercel.app" target="_blank" rel="noopener">🌐 Живий сайт</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-10-ticketflow" target="_blank" rel="noopener">⭐ GitHub</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/level-10-ticketflow/blob/main/docs/TEST-RESULTS.md" target="_blank" rel="noopener">📊 Звіт</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Шлях Рівнів 1–9 -->
+  <section id="foundation">
+    <div class="sec-head"><span class="num">03 · ФУНДАМЕНТ</span></div>
+    <h2>Шлях <span class="grad">Рівнів 1–9</span></h2>
+    <p class="lead">Хронологія: від першої сторінки до командного центру ШІ.</p>
+    <div class="timeline">
+      <div class="t-item"><div class="tnum">РІВЕНЬ 1</div><h4>Перші сторінки</h4><p>HTML/CSS, перша публікація — дистанційка від ідей до живих URL.</p></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 2</div><h4>Перший React-проєкт</h4><p>React + Vite, компонентне мислення, живі демо погоди й дійок.</p><a href="https://github.com/olenaklocko-cyber/weather-search" target="_blank" rel="noopener">weather-search →</a></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 3</div><h4>Kartky — картки та стани</h4><p>Інтерфейси на станах, перші own-fullstack звички.</p><a href="https://github.com/olenaklocko-cyber/kartky" target="_blank" rel="noopener">kartky →</a></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 4</div><h4>«Мій розумний тревелог»</h4><p>Інженерія повноцінного продукту: Travelog AI + рецепти з API.</p><a href="https://github.com/olenaklocko-cyber/travelog-ai" target="_blank" rel="noopener">travelog-ai →</a></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 5</div><h4>«Коли Вільно» — масштаб і надійність</h4><p>Планування доступності, черги, відмовостійкість.</p><a href="https://github.com/olenaklocko-cyber/koly-vilno" target="_blank" rel="noopener">koly-vilno →</a></div>
+      <div class="t-item star">
+        <div class="tnum">РІВЕНЬ 6 · ВАЙБКОДИНГ ⭐</div>
+        <h4>📊 Трекер «Мій ритм життя» — від навчального тижня до магазинів</h4>
+        <p>AI-сканер їжі (CaloAI), щоденник харчування й активності, підписка Pro, Rewarded-відео. Веб-клієнт + serverless + нативні iOS/Android.</p>
+        <span class="note">🏆 Навчальний проєкт Рівня 6, самостійно доопрацьований до v1.9 і виведений у Google Play та App Store</span>
+        <div class="btns">
+          <a class="btn primary" href="https://food-api-v2.vercel.app" target="_blank" rel="noopener">🌐 Живий AI-сканер їжі</a>
+          <a class="btn" href="https://github.com/olenaklocko-cyber/project-6" target="_blank" rel="noopener">⭐ GitHub: project-6</a>
+        </div>
+      </div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 7</div><h4>«Казка на ніч» — продуктовий рівень</h4><p>Продукт із метриками й онбордингом.</p><a href="https://github.com/olenaklocko-cyber/kazka-na-nich" target="_blank" rel="noopener">kazka-na-nich →</a></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 8</div><h4>NEON-CORE — Симулятор Кібер-Бару</h4><p>Живий бренд-досвід на Vercel.</p><a href="https://neon-core-bar.vercel.app" target="_blank" rel="noopener">neon-core-bar →</a></div>
+      <div class="t-item"><div class="tnum">РІВЕНЬ 9</div><h4>AetherOS — Командний Центр ШІ</h4><p>Голографічний дашборд, консолі агентів.</p><a href="https://aetheros-level9.vercel.app" target="_blank" rel="noopener">aetheros-level9 →</a></div>
+    </div>
+  </section>
+
+  <!-- 4. Ретроспектива + суфлер -->
+  <section id="retro">
+    <div class="sec-head"><span class="num">04 · РЕТРОСПЕКТИВА</span></div>
+    <h2>Шлях <span class="grad">1 → 13</span>: що спрацювало</h2>
+    <div class="retro" style="margin-bottom:34px">
+      <div class="card">
+        <h3>✅ Що спрацювало</h3>
+        <ul>
+          <li>Правило «живий результат щотижня» — кожен рівень закінчувався деплоєм, а не «пізніше». До фіналу накопичилось 8+ робочих URL.</li>
+          <li>Чесні помилки замість демо-підмін — довіра користувача і легка діагностика в TestFlight.</li>
+          <li>Списання лімітів лише при HTTP 200 — монетизація не «палить» бюджет при збої.</li>
+          <li>Документувати під час роботи: PRD, 5 ADR і 50 тестів писались паралельно з кодом, тому здача не стала авралом.</li>
+          <li>Пакети для куратора з 5-хвилинним маршрутом — перевірка займає рівно заявлений час.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧭 Головні інженерні інсайти</h3>
+        <ul>
+          <li>WebView ≠ веб: виявлення платформи через Capacitor.isNativePlatform(), а не Platform.OS — «unsupported URL» на iOS.</li>
+          <li>iOS блокує audio.play() після async — синхронний unlock тихим WAV у кліку + prefetch наступного речення.</li>
+          <li>Великий JSON-POST у WKWebView ламається — нативний CapacitorHttp.post замість fetch.</li>
+          <li>OCR потребує 1024px, а не 640px — стиснення під задачу моделі, з гарантією ≤250 КБ.</li>
+          <li>Калорії рахувати за реальну вагу порції на фото (зефір 33 г ≈ 105 ккал), а не за 100 г — інструкція як ground-truth контекст моделі.</li>
+          <li>Безпечний TTS: тихий WAV-розблокування + фолбек на системні голоси, щоб кнопка ніколи не «мовчала».</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🚀 План версії 1.1</h3>
+        <ul>
+          <li>Бійовий App Store-реліз Мовної Іскри (після схвалення — живе посилання в App Store на цій сторінці).</li>
+          <li>Pro-підписка з RevenueCat у продуктиві (Sandbox → Prod), бійовий AdMob замість тестових блоків.</li>
+          <li>Android-білд Мовної Іскри для Google Play (та сам бекенд, ті самі ендпоінти).</li>
+          <li>Розширення аналітики: events для скан/текст/казки, DAG-дашборд утримання.</li>
+          <li>AetherMind: другий цикл LoRA (стиль + факти) і pub-версія студії для однокласниць.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="suf" id="sufler">
+      <div class="suf-top">
+        <span class="badge pink">🎤 ІНТЕРАКТИВНИЙ СУФЛЕР · ЗАХИСТ 10 ХВИЛИН</span>
+        <span class="timer" id="tTimer">10:00</span>
+        <div class="sbar"><i id="tBar"></i></div>
+      </div>
+      <div class="slide" id="tSlide"></div>
+      <div class="dots" id="tDots"></div>
+      <div class="suf-nav">
+        <button class="btn primary" id="tPlay">▶ Почати</button>
+        <button class="btn" id="tPrev">← Назад</button>
+        <button class="btn" id="tNext">Далі →</button>
+        <button class="btn" id="tReset">⟲ Скинути</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Олена Клочко</b> · Вайбкодинг Рівні 1–13 · Усі проєкти живі, документовані й тестовані 💜</p>
+    <div class="fl">
+      <a href="https://github.com/olenaklocko-cyber/level-13-lingospark" target="_blank" rel="noopener">Рівень 13 · LingoSpark</a>
+      <a href="https://github.com/olenaklocko-cyber/level-12-ml-studio" target="_blank" rel="noopener">Рівень 12 · AetherMind</a>
+      <a href="https://github.com/olenaklocko-cyber/level-11-security" target="_blank" rel="noopener">Рівень 11 · Security Center</a>
+      <a href="https://github.com/olenaklocko-cyber/level-10-ticketflow" target="_blank" rel="noopener">Рівень 10 · TicketFlow</a>
+      <a href="https://github.com/olenaklocko-cyber/project-6" target="_blank" rel="noopener">Рівень 6 · Мій ритм життя</a>
+      <a href="https://github.com/olenaklocko-cyber" target="_blank" rel="noopener">Усі репозиторії →</a>
+    </div>
+    <p style="margin-top:16px;opacity:.7">Сайт самодостатній: один HTML-файл без збірок. Скріншоти — з публічного репозиторію Рівня 13.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Суфлер 10-хвилинного захисту ===== */
+const SLIDES = [
+  { tag:'0:00 · ВІТАННЯ (≈45 с)', title:'Привіт! Я Олена — і сьогодні фінал 13 тижнів', text:'Я пройшла шлях від першої HTML-сторінки до публікації застосунку в App Store. За цей час: 8+ живих деплоїв на Vercel, 6 публічних репозиторіїв фінальних рівнів, 50 автотестів продукту і власна нейромережа з точністю 99.4%.\n\nСьогодні покажу головний проєкт випуску, три активні інженерні рівні та інсайти всього шляху.' },
+  { tag:'≈1:00 · ГОЛОВНИЙ ПРОЄКТ (≈90 с)', title:'Мовна Іскра: Photo English — Рівень 13', text:'Дитяча навчалка англійської: дитина фотографує предмет — Gemini Vision повертає слово з транскрипцією і перекладом, озвучка звучить за 200 мс.\n\nТри вікові світи: діти, підлітки, дорослі. Казки і тексти генеруються двома мовами. Приватність: батьківський гейт і нуль зберігання фото.\n\nСтатус: білд 1.0 (12) — Waiting for Review в App Store; Google Play — реліз. Живо: lingospark-app.vercel.app.' },
+  { tag:'≈2:30 · ДЕМО ПРОДУКТУ (≈90 с)', title:'Жива демонстрація', text:'Відкриваю lingospark-app.vercel.app: обираю вік → Сканер → фотографую ручку → слово «pen» з транскрипцією → кнопка 🐢 читає повільно.\n\nКазки: тема «кіт-космонавт» → українська чернетка → кнопка 🇬🇧 → англійська версія → озвучка обох.\n\nПрофіль: 5 безкоштовних AI-дій на день, бонусні скани за відео — і чесний тост, якщо щось пішло не так.' },
+  { tag:'≈4:00 · АРХІТЕКТУРА (≈75 с)', title:'Як це працює всередині', text:'Expo 58 + React Native Web — один код для вебу та нативних білдів. Сервер: 4 serverless-функції на Vercel — /api/vision (Gemini), /api/compose, /api/translate, /api/tts.\n\nДві ключові ADR: ADR-003 — приватність дитини (нуль зберігання фото), ADR-002 — offline-first: локальний стан переживає перезапуск, синк-черга для відкладених дій.\n\nМонетизація: списання AI-дії лише при HTTP 200, бонусні скани за рекламу, Pro — безліміт.' },
+  { tag:'≈5:15 · ТЕСТИ ТА ДИСЦИПЛІНА (≈60 с)', title:'50 автотестів і Definition of Done', text:'50 Vitest-кейсів у 9 файлах: прогрес, вікові світи, батьківський гейт, офлайн-синк, feature flags, міграції, критичний шлях E2E, i18n.\n\nКожен тижневий результат проходив Definition of Done: живий результат, негативні сценарії, приватність доведена, відкат перевірений.\n\nВсе задокументовано: PRD, 5 ADR, PROJECT-BOARD, CONTRIBUTING.' },
+  { tag:'≈6:15 · ІНЖЕНЕРНІ РІВНІ 10–12 (≈90 с)', title:'Три повноцінні платформи поруч', text:'Рівень 10 — TicketFlow: event-driven мікросервіси, Saga, Redis Streams, k8s; 7/7 тестів, звіт для куратора.\n\nРівень 11 — Security Center: STRIDE, Argon2id+TOTP (8/8 прогонів наживо), E2EE на libsodium, SBOM, npm audit 0 вразливостей, зелений CI Security Gate.\n\nРівень 12 — AetherMind AI: власна CNN 99.4% (159/160), чесні LoRA-Evals 37.1% → 62.9%, міні-GPT казкар — і все інференсом у браузері.' },
+  { tag:'≈7:45 · ІНСАЙТИ (≈75 с)', title:'Найважчі уроки шляху', text:'WebView ≠ веб: Platform.OS «бреше» в Capacitor — звідси «unsupported URL» на iOS.\n\niOS блокує play() після async — рішення: синхронний unlock тихим WAV у кліку + prefetch наступного речення.\n\nOCR потребує 1024px — а калорії рахувати за реальну вагу порції на фото, не за 100 грамів.\n\nКожна з цих помилок стала задокументованим рішенням, а не «відомим багом».' },
+  { tag:'≈9:00 · ПЛАН 1.1 (≈45 с)', title:'Що далі', text:'Після схвалення App Store — бійове посилання тут же, на цій сторінці.\n\nДалі: Pro через RevenueCat у продуктиві, бійовий AdMob, Android-білд для Google Play, розширена аналітика утримання.\n\nAetherMind отримає другий цикл LoRA: стиль плюс факти.' },
+  { tag:'≈9:45 · ФІНАЛ (≈15 с)', title:'Дякую!', text:'Усі живі посилання — на цій сторінці: продукт, портал, репозиторії, звіти тестів і скріншоти.\n\nГотова відповісти на запитання 💜' }
+];
+
+const tSlide=document.getElementById('tSlide'), tDots=document.getElementById('tDots'),
+      tTimer=document.getElementById('tTimer'), tBar=document.getElementById('tBar'),
+      tPlay=document.getElementById('tPlay');
+let cur=0, left=600, tick=null;
+
+function render(){
+  const s=SLIDES[cur];
+  tSlide.innerHTML=`<div class="stag">${s.tag}</div><h3>${s.title}</h3><p>${s.text}</p>`;
+  tDots.innerHTML=SLIDES.map((_,i)=>`<i class="${i===cur?'on':''}"></i>`).join('');
+}
+function paint(){
+  const m=Math.floor(left/60), s=left%60;
+  tTimer.textContent=m+':'+String(s).padStart(2,'0');
+  tTimer.className='timer'+(left<=60?' over':left<=120?' warn':'');
+  tBar.style.width=((600-left)/600*100)+'%';
+}
+function stop(){ clearInterval(tick); tick=null; tPlay.textContent='▶ Продовжити'; }
+function start(){
+  stop();
+  tPlay.textContent='⏸ Пауза';
+  tick=setInterval(()=>{ left=Math.max(0,left-1); paint(); if(left===0){ stop(); tPlay.textContent='⟲ Час вийшов — скинути'; } },1000);
+}
+tPlay.onclick=()=>{ tick?stop():start(); };
+document.getElementById('tNext').onclick=()=>{ if(cur<SLIDES.length-1){cur++;left=600;render();paint();} };
+document.getElementById('tPrev').onclick=()=>{ if(cur>0){cur--;left=600;render();paint();} };
+document.getElementById('tReset').onclick=()=>{ cur=0;left=600;render();paint();stop();tPlay.textContent='▶ Почати'; };
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){document.getElementById('tNext').click();}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){document.getElementById('tPrev').click();}
+});
+render(); paint();
+</script>
+</body>
+</html>
