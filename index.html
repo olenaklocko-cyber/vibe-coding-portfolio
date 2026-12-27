@@ -54,7 +54,8 @@ h2 .grad{background:linear-gradient(92deg,#FF6B95,#8B7CF6);-webkit-background-cl
 .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:14.5px;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .15s,background .2s}
 .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.10)}
 .btn.primary{background:linear-gradient(92deg,#FF6B95,#8B7CF6);border:none;color:#fff}
-.btn-gplay{background:#0F9D58;border-color:#0F9D58;color:#FFFFFF;font-weight:900}
+.row3{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.btn-gplay{background:#0F9D58;border-color:#0F9D58;color:#07130C !important;font-weight:700}
 .btn-gplay:hover{background:#0B8043}
 /* Level cards */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -105,6 +106,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-to
 footer .fl a{padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;font-size:13px}
 footer .fl a:hover{background:rgba(255,255,255,.09)}
 @media(max-width:900px){.grid3,.retro,.timeline{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.t-item.star{grid-column:span 1}}
+@media(max-width:900px){.row3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -265,24 +267,26 @@ footer .fl a:hover{background:rgba(255,255,255,.09)}
           <a class="btn" href="https://github.com/olenaklocko-cyber/project-6" target="_blank" rel="noopener">⭐ GitHub: project-6</a>
         </div>
       </div>
-      <a class="t-item" href="https://kazka-na-nich.vercel.app" target="_blank" rel="noopener">
-        <div class="tnum">РІВЕНЬ 7</div>
-        <h4>«Казка на ніч»</h4>
-        <p>Продуктовий рівень: метрики, онбординг, живі користувачі.</p>
-        <span class="open">↗ kazka-na-nich.vercel.app</span>
-      </a>
-      <a class="t-item" href="https://neon-core-bar.vercel.app" target="_blank" rel="noopener">
-        <div class="tnum">РІВЕНЬ 8</div>
-        <h4>NEON-CORE — Симулятор Кібер-Бару</h4>
-        <p>Живий бренд-досвід на Vercel.</p>
-        <span class="open">↗ neon-core-bar.vercel.app</span>
-      </a>
-      <a class="t-item" href="https://aetheros-level9.vercel.app" target="_blank" rel="noopener">
-        <div class="tnum">РІВЕНЬ 9</div>
-        <h4>AetherOS — Командний Центр ШІ</h4>
-        <p>Голографічний дашборд, консолі агентів.</p>
-        <span class="open">↗ aetheros-level9.vercel.app</span>
-      </a>
+      <div class="row3">
+        <a class="t-item" href="https://kazka-na-nich.vercel.app" target="_blank" rel="noopener">
+          <div class="tnum">РІВЕНЬ 7</div>
+          <h4>«Казка на ніч»</h4>
+          <p>Продуктовий рівень: метрики, онбординг, живі користувачі.</p>
+          <span class="open">↗ kazka-na-nich.vercel.app</span>
+        </a>
+        <a class="t-item" href="https://neon-core-bar.vercel.app" target="_blank" rel="noopener">
+          <div class="tnum">РІВЕНЬ 8</div>
+          <h4>NEON-CORE — Симулятор Кібер-Бару</h4>
+          <p>Живий бренд-досвід на Vercel.</p>
+          <span class="open">↗ neon-core-bar.vercel.app</span>
+        </a>
+        <a class="t-item" href="https://aetheros-level9.vercel.app" target="_blank" rel="noopener">
+          <div class="tnum">РІВЕНЬ 9</div>
+          <h4>AetherOS — Командний Центр ШІ</h4>
+          <p>Голографічний дашборд, консолі агентів.</p>
+          <span class="open">↗ aetheros-level9.vercel.app</span>
+        </a>
+      </div>
     </div>
   </section>
 
