@@ -66,6 +66,9 @@ h2 .grad{background:linear-gradient(92deg,#FF6B95,#8B7CF6);-webkit-background-cl
 /* Timeline */
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .t-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+a.t-item{display:block;color:inherit;transition:transform .2s,border-color .2s,background .2s}
+a.t-item:hover{transform:translateY(-3px);border-color:rgba(255,107,149,.45);background:rgba(255,255,255,.07)}
+.t-item .open{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--cyan)}
 .t-item .tnum{font-size:12px;font-weight:900;color:var(--violet);letter-spacing:1.4px}
 .t-item h4{font-size:15.5px;font-weight:800;margin:6px 0 4px}
 .t-item p{font-size:13px;color:var(--muted)}
@@ -217,11 +220,11 @@ footer .fl a:hover{background:rgba(255,255,255,.09)}
     <h2>Шлях <span class="grad">Рівнів 1–9</span></h2>
     <p class="lead">Хронологія: від першої сторінки до командного центру ШІ.</p>
     <div class="timeline">
-      <div class="t-item"><div class="tnum">РІВЕНЬ 1</div><h4>Перші сторінки</h4><p>HTML/CSS, перша публікація — дистанційка від ідей до живих URL.</p></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 2</div><h4>Перший React-проєкт</h4><p>React + Vite, компонентне мислення, живі демо погоди й дійок.</p><a href="https://github.com/olenaklocko-cyber/weather-search" target="_blank" rel="noopener">weather-search →</a></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 3</div><h4>Kartky — картки та стани</h4><p>Інтерфейси на станах, перші own-fullstack звички.</p><a href="https://github.com/olenaklocko-cyber/kartky" target="_blank" rel="noopener">kartky →</a></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 4</div><h4>«Мій розумний тревелог»</h4><p>Інженерія повноцінного продукту: Travelog AI + рецепти з API.</p><a href="https://github.com/olenaklocko-cyber/travelog-ai" target="_blank" rel="noopener">travelog-ai →</a></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 5</div><h4>«Коли Вільно» — масштаб і надійність</h4><p>Планування доступності, черги, відмовостійкість.</p><a href="https://github.com/olenaklocko-cyber/koly-vilno" target="_blank" rel="noopener">koly-vilno →</a></div>
+      <a class="t-item" href="https://github.com/olenaklocko-cyber/my-projects" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 1</div><h4>Перші сторінки</h4><p>HTML/CSS, перша публікація — дистанційка від ідей до живих URL.</p><span class="open">↗ відкрити репозиторій</span></a>
+      <a class="t-item" href="https://pogoda-seven.vercel.app" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 2</div><h4>Перший React-проєкт</h4><p>React + Vite, компонентне мислення, живі демо погоди й дійок.</p><span class="open">↗ відкрити pogoda-seven.vercel.app</span></a>
+      <a class="t-item" href="https://github.com/olenaklocko-cyber/kartky" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 3</div><h4>Kartky — картки та стани</h4><p>Інтерфейси на станах, перші own-fullstack звички.</p><span class="open">↗ відкрити репозиторій</span></a>
+      <a class="t-item" href="https://travelog-ai.vercel.app" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 4</div><h4>«Мій розумний тревелог»</h4><p>Інженерія повноцінного продукту: Travelog AI + рецепти з API.</p><span class="open">↗ відкрити travelog-ai.vercel.app</span></a>
+      <a class="t-item" href="https://github.com/olenaklocko-cyber/koly-vilno" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 5</div><h4>«Коли Вільно» — масштаб і надійність</h4><p>Планування доступності, черги, відмовостійкість.</p><span class="open">↗ відкрити репозиторій</span></a>
       <div class="t-item star">
         <div class="tnum">РІВЕНЬ 6 · ВАЙБКОДИНГ ⭐</div>
         <h4>📊 Трекер «Мій ритм життя» — від навчального тижня до магазинів</h4>
@@ -229,12 +232,13 @@ footer .fl a:hover{background:rgba(255,255,255,.09)}
         <span class="note">🏆 Навчальний проєкт Рівня 6, самостійно доопрацьований до v1.9 і виведений у Google Play та App Store</span>
         <div class="btns">
           <a class="btn primary" href="https://food-api-v2.vercel.app" target="_blank" rel="noopener">🌐 Живий AI-сканер їжі</a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.olenka.lifebalance" target="_blank" rel="noopener" style="background:linear-gradient(92deg,#34A853,#0F9D58);border:none;color:#fff">🤖 Google Play (опубліковано)</a>
           <a class="btn" href="https://github.com/olenaklocko-cyber/project-6" target="_blank" rel="noopener">⭐ GitHub: project-6</a>
         </div>
       </div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 7</div><h4>«Казка на ніч» — продуктовий рівень</h4><p>Продукт із метриками й онбордингом.</p><a href="https://github.com/olenaklocko-cyber/kazka-na-nich" target="_blank" rel="noopener">kazka-na-nich →</a></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 8</div><h4>NEON-CORE — Симулятор Кібер-Бару</h4><p>Живий бренд-досвід на Vercel.</p><a href="https://neon-core-bar.vercel.app" target="_blank" rel="noopener">neon-core-bar →</a></div>
-      <div class="t-item"><div class="tnum">РІВЕНЬ 9</div><h4>AetherOS — Командний Центр ШІ</h4><p>Голографічний дашборд, консолі агентів.</p><a href="https://aetheros-level9.vercel.app" target="_blank" rel="noopener">aetheros-level9 →</a></div>
+      <a class="t-item" href="https://kazka-na-nich.vercel.app" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 7</div><h4>«Казка на ніч» — продуктовий рівень</h4><p>Продукт із метриками й онбордингом.</p><span class="open">↗ відкрити kazka-na-nich.vercel.app</span></a>
+      <a class="t-item" href="https://neon-core-bar.vercel.app" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 8</div><h4>NEON-CORE — Симулятор Кібер-Бару</h4><p>Живий бренд-досвід на Vercel.</p><span class="open">↗ відкрити neon-core-bar.vercel.app</span></a>
+      <a class="t-item" href="https://aetheros-level9.vercel.app" target="_blank" rel="noopener"><div class="tnum">РІВЕНЬ 9</div><h4>AetherOS — Командний Центр ШІ</h4><p>Голографічний дашборд, консолі агентів.</p><span class="open">↗ відкрити aetheros-level9.vercel.app</span></a>
     </div>
   </section>
 
